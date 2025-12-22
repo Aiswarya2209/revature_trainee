@@ -1,0 +1,172 @@
+d- It is a directory
+r- can read (list files)
+w- can write(create/delete files)
+x- can enter/access directory
+
+chmod number format
+
+7 - rwx		5 - r-x		3 - -wx		1 - --x
+6 - rw-		4 - r--		2 - -w-		0 - ---
+
+Log file - file that records events,activities or messages of a system/ Stores what happened, when it happened, and sometimes who did it
+used for Testing permissions and ownerships : chown ,chmod, setfac1
+
+PIPE
+it is used to run multiple commands  '|' symbol
+transfers output  of 1st command to 2nd
+
+Linux commands
+files : f1.txt,f2.txt
+Creating files :
+
+ 1. touch f1.txt        						----> creating a file
+touch log{1..3}.txt							----> create multiple log files
+touch ~/projects/user/log{1..3}.txt
+Basic commands
+
+1. ls                    						---> list files and directories
+   ls -l                 						---> Long listing (permissions, size, owner, date)
+   ls -a                 						---> Shows hidden files (starting with .)
+   ls -la / ls -l -a	 						---> Long listing + hidden files
+   ls -h		 						---> Human-readable Shows sizes as K, M, G instead of bytes
+   ls -r 		 						---> Reverse order listing
+   ls -ls								---> shows the long listing with disk size
+ 									     Display type : blocks  permissions  links  owner  group  size  date  name
+ 
+2. pwd 			 						---> print working Directory (Shows current dir)
+
+3. mkdir 		 						---> make/create directory
+   mkdir -p d2/d1    							---> Creates parent directories
+
+4. cd 			 						---> change directory
+   cd .. 		 						---> Go to parent directory ( just a directory 1 step back)
+   cd ~			 						---> Go to Home directory
+ 
+5. rmdir d1		 						---> removes the  empty directory
+   rm f1.txt		 						---> Deletes a file
+   rm f1.txt d1.txt c1.txt 						---> Deletes multiple files
+   rm -i f1.txt          						---> Asks before deleting (single file)
+   rm -I log*.txt 							---
+   rm -r 								---> Deletes a directory and all its contents recursively  , Action is permanent
+   rm -rf demo           						---> Force deletion files/directories
+   rm -v 								---> Shows what is deleted
+   rm log*.txt								---> Deletes wildcards i.e demo1,demo2,demo3... at once
+   rm app_{dev,qa,prod}.yml						---> Deleting multiple files at once using brace expression here, files are app_dev.yml...
+   rm -f log*.txt							---> Force deletion either a single file or multiple files 
+   rm -v demo2.txt 							---> Shows what was removed 
+   rm -rf logs/*							---> clear logs/ but keeps logs/ folder
+
+6. vi f2.txt								---> opens in a visual Editor
+
+7. nano f2.txt								---> opens in a nano editor
+
+8. echo "Hello" 							---> Prints Text
+   echo "hi" > f1.txt   						---> creates a file and text is written if file is already present
+ 			     	     					     then it is overwritten
+   echo "Rev" >>f1.txt  						---> Append Output
+
+9. wc f1.txt								---> wc is word count the o/p format : lines words characters filename
+   wc -l f1.txt 							---> -l counts no.of lines in that text file
+
+10. cat f1.txt 								---> Displays file content
+    cat > f1.txt							---> creates a new file(also overwrite is also possible), the lines can be added , to save and 									     end the file use : ctrl+D
+    cat >> f1.txt							---> appends sentences at the end to the existing file
+    cat >> f1.txt <<'EOF'					        ---> All typed lines are added to the end of the file given  until it shows EOF 
+    cat file1.txt file2.txt > merged.txt				---> combines multiple files into a single file
+    cat file1.txt >> notes.txt						---> Append one file into another 
+    cat -n f1.txt							---> Shows line numbers for the sentences in the file(empty lines also)
+    cat -b f1.txt 							---> if there r spaces between lines then numbering is not done (only non empty)
+    cat -A file								---> shows all non-printing (hidden) characters
+    cat -E file								---> Displays file content, shows $ at end of every line   Uses :Helps to identify line endings 
+									     and blank lines
+
+11. head traning.log							---> shows begining of a file default: 10 lines 
+    head -n 5 training.log						---> shows the given number of lines from starting
+
+12. tail training.log							---> Displays the ending lines of a file default : 10
+    tail -n 5 training.log 						---> last 5 lines
+    tail -f app.log							---> used when to monitor continously lively , here: f is follow up shows last 10 lines of 									     app.log  -- keeps runnings -- displays new lines as soon as added -- ctrl + C to stop 
+    
+13. Pipe is used to print middle numbers 
+    head -n 30 training.log | tail -n 10   				---> head -n 30 → first 30 lines,tail -n 10 → from those, show the last 10 (i.e., 21–30)
+
+14. cp a.txt b.txt							---> creates a new file b.txt and copies details of a.txt file
+    cp -r folder1 folder2						---> -r - recursive , copies entire directory i.e folder 2 copies entire folder 1 
+    cp -i a.txt b.txt							---> if b.txt present then it asks whether to overwritten
+
+15. less file or less /var/log/syslog					---> Acts as a page viewer used in large files , can scroll search and quit without modyfying
+    less +G file.txt							---> Starts viewing from last line
+
+16. grep 
+    
+    grep is case sensitive
+    grep -i error 			----> -i ignores case sensitive 
+    grep "ERROR" app.log
+    grep -n "ERROR" app.log          # show line number
+    grep -R "connection" ./src       # recursive search (all sub directories )
+    grep - * used means one or more occureences
+    grep "ERROR" app.log | wc -l 					---> First searches for ERROR in app.log after that 2nd command is done on 1st output that 									     gives no.of lines
+    grep -o "code=[A-Z0-9]*"						---> -o only print the matched part
+    grep  "code=[A-Z0-9]*"						---> prints entire line that contains the match
+    grep -o "code=[A-Z0-9]*"| sort | uniq
+    grep -o "code=[A-Z0-9]*"| sort | uniq -c |sort -nr   -----> Reverse order i.e descending order
+    grep -o "code=[A-Z0-9]*"| sort | uniq -c |sort -n    -----> default ascending order
+    grep -E 					     -----> Extender/Regular express , used to extract specific column ,
+    awk - is a tool acts as a text editor , it automatically splits using delimiter default space id del , divided parts are considered in $1....
+    grep -E '(500|520)' access.log | awk '(print $9)' |sort |uniq -c | sort -nr
+    cut -d ' ' -f1 access.log | sort    ---> f1 is first field
+    cut -d ',' -f3 sales.csv | tail -n  +2 | tr 'a-z' 'A-Z' 			----> +2 is which line to start , tr is which case lower ?upper case
+    tail -f app.log |grep --line--buffered "ERROR"
+    when reading large files :
+    line buffer - prints each line immediately
+    Block buffer -- waits to read many lines
+    ----
+    awk -F '"' '{print $2}' access.log 					         --->used to extract and print the 2nd field from each line of access.log, where fields 										     are separated by double quotes (").
+    -----
+    tail -n +2 sales.csv |grep ",PAID$" | awk -F',' '{sum+=$4} END {Print sum}'  ---> prints the sum value of 4Th part after using delimiter where the field value    										       is paid 
+
+
+17. Permissions and ownership :
+    
+    -> chmod - change permissions
+       chmod +x script.sh							---> change mod , + - add permission , x - execute to given target file --- if one is 										     mentioned then it is given permissions to all by default
+       chmod 644 notes.txt							---> Here permissions are given to 6--owner , 4--group , 4 - Others   
+    
+    -> chowm ---- change ownership uses sudo
+       sudo chown user:user notes.txt						---> sudo - admin , chown - change ownership ,  1st user- new owner , 2 nd user- group
+										     to target file
+       sudo chown -R user:user folder/						---> Changes permissions to all files in the folder 
+
+    -> whoami									---> checks which user u r , useful after su, sudo
+    -> id 									--->
+ 
+File Permissions :
+Sudo - super user Do   su - switch user
+setfacl is used to assign additional permissions to specific users or groups
+getfacl is used to view the Access Control List (ACL) permissions of a file or directory
+To check permissions :
+
+ls -ld  filename
+change ownership
+sudo chown devuser1 dev_team_project
+touch ~/projects/dev_team_project/log {1..3}.txt
+sudo chown -R devuser1 dev_team_project
+add users :
+sudo adduser qauser1
+sudo setfac1 -m u:qauser1:rw log3.txt
+getfacl log3.txt
+sudo apt update
+sudo apt install acl
+sudo mkdir /srv/webproject
+sudo echo " ops update" >> filepath/log3.txt
+sudo setfacl -m u:opuser1:--x 
+sudo
+--
+
+tr -s ' ' <app.log ---> normalize spaces (remove unnecessary spaces) 
+
+find . -name "*.log" ---> To find which type of file
+find . -name "*.log"| xargs wc -l
+
+To save a pipeline in a txt 
+grep "ERROR" app.log | grep -o "code=[A-Z0-9]*"|sort|uniq -c|sort -nr
